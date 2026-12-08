@@ -1,0 +1,19 @@
+---
+- name: Configure Web Server
+  hosts: webservers
+  become: yes # This runs the commands as the "root" (sudo) user
+  tasks:
+    - name: Update apt package cache
+      apt:
+        update_cache: yes
+
+    - name: Install NGINX
+      apt:
+        name: nginx
+        state: present
+
+    - name: Ensure NGINX is running and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes
